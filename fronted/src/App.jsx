@@ -6,7 +6,7 @@ import { useState, useEffect, useCallback } from "react";
 import Mycontext from "./Mycontext.jsx";
 import { v1 as uuid } from "uuid";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
+const API_BASE = (import.meta.env.VITE_API_URL || "https://sigmagpt-jo1e.onrender.com/api").replace(/\/+$/, "");
 
 function App() {
   const [prompt, setPrompt] = useState("");
