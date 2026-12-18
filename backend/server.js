@@ -21,6 +21,7 @@ app.use(express.json());
 app.use(cors());
 
 let lastDbError = null;
+let dbConnectionPromise = null;
 
 const getMongoUrl = () => {
   const raw =
@@ -32,43 +33,86 @@ const getMongoUrl = () => {
   return raw.trim().replace(/^["']|["']$/g, "");
 };
 
+const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+  if (dbConnectionPromise) {
+    return dbConnectionPromise;
+  }
+
+  const mongoUrl = getMongoUrl();
+  if (!mongoUrl) {
+    lastDbError = "Missing mongoDB_URL environment variable";
+    console.log("Failed to connect with Db!", lastDbError);
+    throw new Error(lastDbError);
+  }
+
+  dbConnectionPromise = mongoose
+    .connect(mongoUrl)
+    .then((conn) => {
+      lastDbError = null;
+      console.log("Connected to Database!");
+      return conn;
+    })
+    .catch((err) => {
+      lastDbError = err?.message || String(err);
+      dbConnectionPromise = null;
+      console.log("Failed to connect with Db!", err);
+      throw err;
+    });
+
+  return dbConnectionPromise;
+};
+
 app.get("/", (req, res) => {
   res.json({ status: "ok", message: "SigmaGPT backend API is running" });
 });
 
-app.get("/health", (req, res) => {
+const healthHandler = async (req, res) => {
+  if (mongoose.connection.readyState !== 1 && getMongoUrl()) {
+    try {
+      await connectDB();
+    } catch {
+      // lastDbError is recorded by connectDB
+    }
+  }
   res.json({
     status: "ok",
     dbConnected: mongoose.connection.readyState === 1,
     hasMongoUrl: Boolean(getMongoUrl()),
     dbError: lastDbError
   });
+};
+
+app.get("/health", healthHandler);
+app.get("/api/health", healthHandler);
+
+app.use("/api", async (req, res, next) => {
+  if (req.path === "/health") {
+    return next();
+  }
+  try {
+    await connectDB();
+    return next();
+  } catch {
+    return res.status(503).json({
+      error: "Database connection unavailable. Please try again shortly."
+    });
+  }
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api", chatRoutes);
 
-app.listen(PORT ,() => {
-  console.log(`server running on ${PORT}`);
-  connectDB();
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`server running on ${PORT}`);
+    connectDB().catch(() => {});
+  });
+}
 
-const connectDB = async() => {
- try {
-   const mongoUrl = getMongoUrl();
-   if (!mongoUrl) {
-     lastDbError = "Missing mongoDB_URL environment variable";
-     console.log("Failed to connect with Db!", lastDbError);
-     return;
-   }
-   await mongoose.connect(mongoUrl);
-   lastDbError = null;
-   console.log("Connected to Database!");
-} catch(err){
-  lastDbError = err?.message || String(err);
-  console.log("Failed to connect with Db!" , err);
-}
-}
+export default app;
 
 
 // app.post("/test" ,async(req,res) =>{
