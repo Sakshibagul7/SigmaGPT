@@ -20,12 +20,29 @@ const PORT = process.env.PORT || 8080;
 app.use(express.json());
 app.use(cors());
 
+let lastDbError = null;
+
+const getMongoUrl = () => {
+  const raw =
+    process.env.mongoDB_URL ||
+    process.env.MONGODB_URL ||
+    process.env.MONGODB_URI ||
+    process.env.MONGO_URL ||
+    "";
+  return raw.trim().replace(/^["']|["']$/g, "");
+};
+
 app.get("/", (req, res) => {
   res.json({ status: "ok", message: "SigmaGPT backend API is running" });
 });
 
 app.get("/health", (req, res) => {
-  res.json({ status: "ok" });
+  res.json({
+    status: "ok",
+    dbConnected: mongoose.connection.readyState === 1,
+    hasMongoUrl: Boolean(getMongoUrl()),
+    dbError: lastDbError
+  });
 });
 
 app.use("/api/auth", authRoutes);
@@ -38,10 +55,17 @@ app.listen(PORT ,() => {
 
 const connectDB = async() => {
  try {
-   const mongoUrl = process.env.mongoDB_URL || process.env.MONGODB_URL;
+   const mongoUrl = getMongoUrl();
+   if (!mongoUrl) {
+     lastDbError = "Missing mongoDB_URL environment variable";
+     console.log("Failed to connect with Db!", lastDbError);
+     return;
+   }
    await mongoose.connect(mongoUrl);
+   lastDbError = null;
    console.log("Connected to Database!");
 } catch(err){
+  lastDbError = err?.message || String(err);
   console.log("Failed to connect with Db!" , err);
 }
 }
