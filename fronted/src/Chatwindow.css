@@ -1,0 +1,340 @@
+.chatWindow {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  justify-content: space-between;
+  text-align: center;
+  min-width: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar {
+  width: 100%;
+  height: 58px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  position: relative;
+  z-index: 20;
+}
+
+.modelDropdownWrapper {
+  position: relative;
+}
+
+.modelTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.modelTrigger:hover {
+  background-color: var(--bg-hover);
+}
+
+.modelTrigger i {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+}
+
+.modelTrigger i.rotated {
+  transform: rotate(180deg);
+}
+
+.navbarActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.themeToggleBtn {
+  height: 34px;
+  width: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.themeToggleBtn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.userIconDiv {
+  position: relative;
+}
+
+.userIcon {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  height: 34px;
+  width: 34px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.userIcon:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Dropdown Menus */
+.dropDown {
+  position: absolute;
+  top: calc(100% + 8px);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-dropdown);
+  padding: 6px;
+  z-index: 100;
+  text-align: left;
+}
+
+.modelDropDown {
+  left: 0;
+  width: 260px;
+}
+
+.userDropDown {
+  right: 0;
+  width: 250px;
+}
+
+.dropDownHeader {
+  padding: 6px 10px 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.dropDownItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.dropDownItem:hover {
+  background-color: var(--bg-hover);
+}
+
+.dropDownItem.active {
+  background-color: var(--bg-active);
+}
+
+.dropDownItem.danger {
+  color: var(--danger-color);
+}
+
+.modelItem {
+  justify-content: space-between;
+}
+
+.modelItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modelItemTitle {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.modelItemDesc {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.userProfileInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.userProfileAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.userProfileMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.userProfileName {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userProfileEmail {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userRoleBadge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background-color: var(--bg-hover);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.dropDownDivider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 5px 4px;
+}
+
+.loaderWrap {
+  padding: 0.4rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.chatErrorBanner {
+  max-width: 700px;
+  margin: 0 auto 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--danger-color);
+  font-size: 0.85rem;
+}
+
+/* Chat Input */
+.chatInput {
+  width: 100%;
+  padding: 0 1rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.inputBox {
+  width: 100%;
+  position: relative;
+  max-width: 720px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inputBox input {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  padding: 17px 54px 17px 20px;
+  font-size: 0.92rem;
+  border-radius: 14px;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-input);
+  transition: border-color 0.15s ease, background-color 0.2s ease;
+}
+
+.inputBox input:focus {
+  outline: none;
+  border-color: var(--border-strong);
+}
+
+.inputBox input::placeholder {
+  color: var(--text-muted);
+}
+
+.submit {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+  height: 36px;
+  width: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+.submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.info {
+  font-size: 0.78rem;
+  padding: 0.45rem 0.5rem;
+  margin: 0;
+  color: var(--text-muted);
+}

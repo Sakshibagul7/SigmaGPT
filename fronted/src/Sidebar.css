@@ -1,0 +1,144 @@
+.sidebar-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: var(--logo-filter);
+}
+
+.sidebar {
+  background-color: var(--bg-sidebar);
+  color: var(--text-primary);
+  height: 100vh;
+  width: 290px;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.new-chat-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 20px);
+  height: 46px;
+  margin: 12px 10px 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.new-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.new-chat-button i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.new-chat-button:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.history {
+  margin: 6px 10px;
+  padding: 4px 0;
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.history li {
+  list-style-type: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-primary);
+  transition: background-color 0.15s ease;
+}
+
+.history li.history-empty {
+  cursor: default;
+  color: var(--text-muted);
+  font-size: 13px;
+  justify-content: center;
+}
+
+.history li.history-empty:hover {
+  background-color: transparent;
+}
+
+.history li:hover {
+  background-color: var(--bg-hover);
+}
+
+.history li.highlighted {
+  background-color: var(--bg-active);
+  font-weight: 500;
+}
+
+.thread-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-thread-icon {
+  opacity: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px;
+  border-radius: 6px;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.history li:hover .delete-thread-icon,
+.history li.highlighted .delete-thread-icon {
+  opacity: 1;
+}
+
+.delete-thread-icon:hover {
+  color: var(--danger-color);
+}
+
+.sign {
+  padding: 10px;
+  margin: 8px 10px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.sign p {
+  margin: 4px 0;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px;
+    min-width: 200px;
+  }
+}
